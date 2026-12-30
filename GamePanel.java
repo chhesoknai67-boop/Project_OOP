@@ -47,13 +47,27 @@ public class GamePanel extends JPanel {
         double dt = Math.min(0.05, (now - last) / 1e9);
         last = now;
         time += dt;
-        if (state != GameState.PAUSED) {
-            world.update(dt);
-            camera.follow(world.getPlayer().getX(), dt);
-        }
-        if (state == GameState.PLAYING && world.isCrashed()) {
-            best = Math.max(best, world.getScore());
-            if (world.getCrashTime() > 1.1) state = GameState.GAME_OVER;
+       
         }
         repaint();
+        @Override protected void paintComponent(Graphics gr) {
+        super.paintComponent(gr);
+        int w = getWidth(), h = getHeight();
+
+        Graphics2D g = (Graphics2D) gr.create();
+        hints(g);
+        renderer.begin(g, world.getPalette(), w, h);
+        double sh = world.getShake();
+        if (sh > 0) g.translate((rnd.nextDouble() - 0.5) * 26 * sh, (rnd.nextDouble() - 0.5) * 26 * sh);
+
+        renderer.drawBackdrop(camera.getX(), time);
+        renderer.drawGround(world.getDistance());
+
+        drawList.clear();
+        world.collectRenderables(drawList);
+        drawList.sort(Comparator.comparingDouble(GameObject::sortZ).reversed());
+        for (GameObject o : drawList) {
+            renderer.setHighQuality(o.highQuality());
+            o.render(renderer);
+        }
 }
