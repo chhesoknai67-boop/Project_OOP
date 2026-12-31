@@ -11,13 +11,7 @@ import java.util.Random;
 import java.util.Set;
 
 public class GamePanel extends JPanel {
-    private final World world = new World();
-    private final Camera camera = new Camera();
-    private final Renderer renderer = new Renderer(camera);
-    private final Hud hud = new Hud();
-    private final List<GameObject> drawList = new ArrayList<>();
-    private final Set<Integer> down = new HashSet<>();
-    private final Random rnd = new Random();
+   
 
     private GameState state = GameState.MENU;
     private int best;
@@ -55,16 +49,7 @@ public class GamePanel extends JPanel {
                 if (k == KeyEvent.VK_P || k == KeyEvent.VK_ESCAPE || k == KeyEvent.VK_ENTER)
                     state = GameState.PLAYING;
                 break;
-            case PLAYING:
-                switch (k) {
-                    case KeyEvent.VK_LEFT:  case KeyEvent.VK_A: p.moveLeft(); break;
-                    case KeyEvent.VK_RIGHT: case KeyEvent.VK_D: p.moveRight(); break;
-                    case KeyEvent.VK_UP: case KeyEvent.VK_W: case KeyEvent.VK_SPACE: p.jump(); break;
-                    case KeyEvent.VK_DOWN: case KeyEvent.VK_S: p.slide(); break;
-                    case KeyEvent.VK_P: case KeyEvent.VK_ESCAPE: state = GameState.PAUSED; break;
-                    default: break;
-                }
-                break;
+            
         }
     }
 
